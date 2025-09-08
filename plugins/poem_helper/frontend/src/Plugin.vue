@@ -1,0 +1,48 @@
+<template>
+  <div class="poem-box">
+    <h3>诗词助手插件</h3>
+    <p>{{ current }}</p>
+    <button @click="nextLine">下一句</button>
+  </div>
+</template>
+
+<script>
+export default {
+  name: "PoemHelper",
+  data() {
+    return {
+      index: 0,
+      lines: [
+        "床前明月光",
+        "疑是地上霜",
+        "举头望明月",
+        "低头思故乡"
+      ]
+    }
+  },
+  computed: {
+    current() {
+      return this.lines[this.index]
+    }
+  },
+  methods: {
+    nextLine() {
+      this.index = (this.index + 1) % this.lines.length
+    }
+  }
+}
+</script>
+
+<style>
+.poem-box {
+  border: 2px solid #42b983;
+  border-radius: 8px;
+  padding: 10px;
+  background: #f0fff4;
+}
+
+.poem-box h3 {
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+</style>

@@ -1,0 +1,13 @@
+{
+  "name": "poem-helper",
+  "version": "1.0.0",
+  "main": "dist/plugin.js",
+  "scripts": {
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vue": "^3.5.0"
+  }
+}
