@@ -32,6 +32,7 @@ export default {
       this.sendMessage()
     },
     sendMessage() {
+      // 触发特定事件，主应用可以监听该事件，按事件类型处理传递的数据
       this.hostApi.onPluginEvent("intert_content", this.current)
     }
   }

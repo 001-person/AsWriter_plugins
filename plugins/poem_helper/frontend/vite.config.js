@@ -12,7 +12,7 @@ export default defineConfig({
       sourcemap: false
     },
     rollupOptions: {
-      // 不要把 vue 打包进去，让宿主应用自己提供 Vue
+      // 不把 vue 打包进去，让主应用提供 Vue
       external: ["vue"],
       output: {
         globals: {

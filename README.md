@@ -39,6 +39,7 @@ def save_poem(data):
 <script>
 export default {
   name: "PoemHelper",
+  props: { hostApi: Object },
   data() {
     return {
       index: 0,
@@ -58,6 +59,11 @@ export default {
   methods: {
     nextLine() {
       this.index = (this.index + 1) % this.lines.length
+      this.sendMessage()
+    },
+    sendMessage() {
+      // 触发特定事件，主应用可以监听该事件，按事件类型处理传递的数据
+      this.hostApi.onPluginEvent("intert_content", this.current)
     }
   }
 }
@@ -68,7 +74,7 @@ export default {
   border: 2px solid #42b983;
   border-radius: 8px;
   padding: 10px;
-  background: #f0fff4;
+  background: #b1afb3;
 }
 
 .poem-box h3 {
@@ -79,28 +85,7 @@ export default {
 ```
 
 ---
-
-## 4. package.json
-
-```json
-{
-  "name": "poem-helper",
-  "version": "1.0.0",
-  "main": "dist/plugin.js",
-  "scripts": {
-    "build": "vite build"
-  },
-  "devDependencies": {
-    "vite": "^5.0.0",
-    "@vitejs/plugin-vue": "^5.0.0",
-    "vue": "^3.5.0"
-  }
-}
-```
-
----
-
-## 5. vite.config.js
+## 4. vite.config.js
 
 ```js
 import { defineConfig } from "vite"
@@ -111,21 +96,27 @@ export default defineConfig({
   build: {
     lib: {
       entry: "src/Plugin.vue",   // 插件入口
-      name: "Plugin",            // 导出名称
-      fileName: "plugin"         // 输出文件名
+      name: "Plugin",            // 插件名
+      fileName: "plugin",        // 输出基准名
+      formats: ["es",],         // 只打包 ESM 格式
+      sourcemap: false
     },
     rollupOptions: {
-      external: ["vue"],         // 避免重复打包 vue
+      // 不把 vue 打包进去，让主应用提供 Vue
+      external: ["vue"],
       output: {
         globals: {
-          vue: "Vue"
+          // 防止生成 hash 文件名，方便在插件加载时使用固定路径
+        entryFileNames: `[name].js`,
+        chunkFileNames: `[name].js`,
+        assetFileNames: `[name].[ext]`
         }
       }
     }
   }
 })
 ```
-## 6. plugin_info.json示例
+## 5. plugin_info.json示例
 ```json
 {
     "name": "诗词写作助手",
@@ -136,7 +127,7 @@ export default defineConfig({
 ```
 ---
 
-## 7. 前端打包输出
+## 6. 前端打包输出
 
 前端vue组件需要打包成js文件后，才能通过import动态加载到主页面。
 
