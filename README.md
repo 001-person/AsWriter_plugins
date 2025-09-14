@@ -152,7 +152,7 @@ npm run build
 ```
 poem_helper/
 └── dist/
-    ├── plugin.js
+    ├── plugin.mjs
     └── style.css
 ```
 
@@ -167,7 +167,7 @@ poem_helper/
 ├── backend/
 │   └── plugin.py
 frontend/
-    ├── plugin.js
+    ├── plugin.mjs
     └── style.css
 ├── plugin_info.json
 ```

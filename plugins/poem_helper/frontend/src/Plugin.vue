@@ -9,6 +9,7 @@
 <script>
 export default {
   name: "PoemHelper",
+  props: { hostApi: Object },
   data() {
     return {
       index: 0,
@@ -28,6 +29,10 @@ export default {
   methods: {
     nextLine() {
       this.index = (this.index + 1) % this.lines.length
+      this.sendMessage()
+    },
+    sendMessage() {
+      this.hostApi.onPluginEvent("intert_content", this.current)
     }
   }
 }
@@ -38,7 +43,7 @@ export default {
   border: 2px solid #42b983;
   border-radius: 8px;
   padding: 10px;
-  background: #f0fff4;
+  background: #b1afb3;
 }
 
 .poem-box h3 {
